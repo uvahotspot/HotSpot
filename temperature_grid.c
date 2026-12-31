@@ -104,10 +104,10 @@ double find_res(grid_model_t *model, int n1, int i1, int j1, int n2, int i2, int
       res = (find_res_3D(n1, i1, j1, model, 3) / 2.0) + (find_res_3D(n2, i2, j2, model, 3) / 2.0);
     }
     else if(n1 == n2 && i1 != i2 && j1 == j2) {
-      res = (find_res_3D(n1, i1, j1, model, 1) / 2.0) + (find_res_3D(n2, i2, j2, model, 1) / 2.0);
+      res = (find_res_3D(n1, i1, j1, model, 2) / 2.0) + (find_res_3D(n2, i2, j2, model, 2) / 2.0);
     }
     else if(n1 == n2 && i1 == i2 && j1 != j2) {
-      res = (find_res_3D(n1, i1, j1, model, 2) / 2.0) + (find_res_3D(n2, i2, j2, model, 2) / 2.0);
+      res = (find_res_3D(n1, i1, j1, model, 1) / 2.0) + (find_res_3D(n2, i2, j2, model, 1) / 2.0);
     }
     else {
       fatal("find_res must be called on adjacent grid cells\n");
@@ -121,10 +121,10 @@ double find_res(grid_model_t *model, int n1, int i1, int j1, int n2, int i2, int
       res = model->layers[n2].rz;
     }
     else if(n1 == n2 && i1 != i2 && j1 == j2) {
-      res = (model->layers[n1].rx / 2.0) + (model->layers[n2].rx / 2.0);
+      res = (model->layers[n1].ry / 2.0) + (model->layers[n2].ry / 2.0);
     }
     else if(n1 == n2 && i1 == i2 && j1 != j2) {
-      res = (model->layers[n1].ry / 2.0) + (model->layers[n2].ry / 2.0);
+      res = (model->layers[n1].rx / 2.0) + (model->layers[n2].rx / 2.0);
     }
     else {
       fatal("find_res must be called on adjacent grid cells\n");
